@@ -78,6 +78,12 @@ linters:
     paths:
       - runtime/template/v2/sprig
     rules:
+      # kubebuilder markers have to stay on a single line, and the generator Kind
+      # enum grows every time a generator is added.
+      - source: '\+kubebuilder:validation:Enum='
+        linters:
+          - lll
+
       # Exclude some linters from running on tests files.
       - path: _test(ing)?\.go
         linters:

@@ -68,6 +68,8 @@ const (
 	GeneratorKindCloudsmithAccessToken GeneratorKind = "CloudsmithAccessToken"
 	// GeneratorKindBeyondtrustWorkloadCredentialsDynamicSecret represents a BeyondTrust Workload Credentials dynamic secret generator.
 	GeneratorKindBeyondtrustWorkloadCredentialsDynamicSecret GeneratorKind = "BeyondtrustWorkloadCredentialsDynamicSecret"
+	// GeneratorKindDSQLAuthToken represents a dsqlauthtoken generator.
+	GeneratorKindDSQLAuthToken GeneratorKind = "DSQLAuthToken"
 )
 
 // GeneratorSpec defines the configuration for various supported generator types.
@@ -91,6 +93,7 @@ type GeneratorSpec struct {
 	WebhookSpec                                     *WebhookSpec                                     `json:"webhookSpec,omitempty"`
 	GrafanaSpec                                     *GrafanaSpec                                     `json:"grafanaSpec,omitempty"`
 	MFASpec                                         *MFASpec                                         `json:"mfaSpec,omitempty"`
+	DSQLAuthTokenSpec                               *DSQLAuthTokenSpec                               `json:"dsqlAuthTokenSpec,omitempty"`
 }
 
 // ClusterGenerator represents a cluster-wide generator which can be referenced as part of `generatorRef` fields.

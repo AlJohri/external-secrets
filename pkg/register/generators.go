@@ -21,6 +21,7 @@ import (
 	acr "github.com/external-secrets/external-secrets/generators/v1/acr"
 	beyondtrustworkloadcredentials "github.com/external-secrets/external-secrets/generators/v1/beyondtrustworkloadcredentials"
 	cloudsmith "github.com/external-secrets/external-secrets/generators/v1/cloudsmith"
+	dsqlauthtoken "github.com/external-secrets/external-secrets/generators/v1/dsqlauthtoken"
 	ecr "github.com/external-secrets/external-secrets/generators/v1/ecr"
 	fakegen "github.com/external-secrets/external-secrets/generators/v1/fake"
 	gcr "github.com/external-secrets/external-secrets/generators/v1/gcr"
@@ -56,4 +57,5 @@ func init() {
 	genv1alpha1.Register(uuid.Kind(), uuid.NewGenerator())
 	genv1alpha1.Register(vaultgen.Kind(), vaultgen.NewGenerator())
 	genv1alpha1.Register(webhookgen.Kind(), webhookgen.NewGenerator())
+	genv1alpha1.Register(dsqlauthtoken.Kind(), dsqlauthtoken.NewGenerator())
 }

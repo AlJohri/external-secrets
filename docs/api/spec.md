@@ -26627,6 +26627,7 @@ AzureACRWorkloadIdentityAuth
 </h3>
 <p>
 (<em>Appears on:</em>
+<a href="#generators.external-secrets.io/v1alpha1.DSQLAuthTokenSpec">DSQLAuthTokenSpec</a>, 
 <a href="#generators.external-secrets.io/v1alpha1.ECRAuthorizationTokenSpec">ECRAuthorizationTokenSpec</a>, 
 <a href="#generators.external-secrets.io/v1alpha1.STSSessionTokenSpec">STSSessionTokenSpec</a>)
 </p>
@@ -27410,6 +27411,233 @@ string
 </tr>
 </tbody>
 </table>
+<h3 id="generators.external-secrets.io/v1alpha1.DSQLAuthToken">DSQLAuthToken
+</h3>
+<p>
+<p>DSQLAuthToken Generates an Aurora DSQL IAM authentication token.</p>
+</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>metadata</code></br>
+<em>
+<a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.25/#objectmeta-v1-meta">
+Kubernetes meta/v1.ObjectMeta
+</a>
+</em>
+</td>
+<td>
+Refer to the Kubernetes API documentation for the fields of the
+<code>metadata</code> field.
+</td>
+</tr>
+<tr>
+<td>
+<code>spec</code></br>
+<em>
+<a href="#generators.external-secrets.io/v1alpha1.DSQLAuthTokenSpec">
+DSQLAuthTokenSpec
+</a>
+</em>
+</td>
+<td>
+<br/>
+<br/>
+<table>
+<tr>
+<td>
+<code>region</code></br>
+<em>
+string
+</em>
+</td>
+<td>
+<p>Region specifies the region of the Aurora DSQL cluster.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>hostname</code></br>
+<em>
+string
+</em>
+</td>
+<td>
+<p>Hostname is the cluster endpoint, e.g. <code>abc123.dsql.us-east-1.on.aws</code>.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>auth</code></br>
+<em>
+<a href="#generators.external-secrets.io/v1alpha1.AWSAuth">
+AWSAuth
+</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Auth defines how to authenticate with AWS</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>role</code></br>
+<em>
+string
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>You can assume a role before making calls to the
+desired AWS service.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>admin</code></br>
+<em>
+bool
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Admin requests a token for the built-in <code>admin</code> database role, which
+requires the dsql:DbConnectAdmin action. Any other database role uses
+dsql:DbConnect.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>expiresIn</code></br>
+<em>
+int64
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>ExpiresIn is how long the generated token stays valid, in seconds.
+Aurora DSQL rejects a token whose lifetime reaches one week.</p>
+<p>The token is a presigned request, so it also stops working once the
+credentials that signed it expire, whichever comes first. Under IRSA or
+EKS Pod Identity that credential is usually the binding limit, so keep
+the ExternalSecret refreshInterval below the credential lifetime rather
+than below this value.</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="generators.external-secrets.io/v1alpha1.DSQLAuthTokenSpec">DSQLAuthTokenSpec
+</h3>
+<p>
+(<em>Appears on:</em>
+<a href="#generators.external-secrets.io/v1alpha1.DSQLAuthToken">DSQLAuthToken</a>, 
+<a href="#generators.external-secrets.io/v1alpha1.GeneratorSpec">GeneratorSpec</a>)
+</p>
+<p>
+<p>DSQLAuthTokenSpec controls the behavior of the dsqlauthtoken generator.</p>
+</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>region</code></br>
+<em>
+string
+</em>
+</td>
+<td>
+<p>Region specifies the region of the Aurora DSQL cluster.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>hostname</code></br>
+<em>
+string
+</em>
+</td>
+<td>
+<p>Hostname is the cluster endpoint, e.g. <code>abc123.dsql.us-east-1.on.aws</code>.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>auth</code></br>
+<em>
+<a href="#generators.external-secrets.io/v1alpha1.AWSAuth">
+AWSAuth
+</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Auth defines how to authenticate with AWS</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>role</code></br>
+<em>
+string
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>You can assume a role before making calls to the
+desired AWS service.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>admin</code></br>
+<em>
+bool
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Admin requests a token for the built-in <code>admin</code> database role, which
+requires the dsql:DbConnectAdmin action. Any other database role uses
+dsql:DbConnect.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>expiresIn</code></br>
+<em>
+int64
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>ExpiresIn is how long the generated token stays valid, in seconds.
+Aurora DSQL rejects a token whose lifetime reaches one week.</p>
+<p>The token is a presigned request, so it also stops working once the
+credentials that signed it expire, whichever comes first. Under IRSA or
+EKS Pod Identity that credential is usually the binding limit, so keep
+the ExternalSecret refreshInterval below the credential lifetime rather
+than below this value.</p>
+</td>
+</tr>
+</tbody>
+</table>
 <h3 id="generators.external-secrets.io/v1alpha1.ECRAuthorizationToken">ECRAuthorizationToken
 </h3>
 <p>
@@ -27993,6 +28221,9 @@ string
 </tr><tr><td><p>&#34;CloudsmithAccessToken&#34;</p></td>
 <td><p>GeneratorKindCloudsmithAccessToken represents a Cloudsmith access token generator.</p>
 </td>
+</tr><tr><td><p>&#34;DSQLAuthToken&#34;</p></td>
+<td><p>GeneratorKindDSQLAuthToken represents a dsqlauthtoken generator.</p>
+</td>
 </tr><tr><td><p>&#34;ECRAuthorizationToken&#34;</p></td>
 <td><p>GeneratorKindECRAuthorizationToken represents an AWS ECR authorization token generator.</p>
 </td>
@@ -28257,6 +28488,18 @@ GrafanaSpec
 <em>
 <a href="#generators.external-secrets.io/v1alpha1.MFASpec">
 MFASpec
+</a>
+</em>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<code>dsqlauthtokenSpec</code></br>
+<em>
+<a href="#generators.external-secrets.io/v1alpha1.DSQLAuthTokenSpec">
+DSQLAuthTokenSpec
 </a>
 </em>
 </td>

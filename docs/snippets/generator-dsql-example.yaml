@@ -1,0 +1,17 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: dsql-credentials
+spec:
+  # The token is short-lived, so refresh well before it expires. Under IRSA or
+  # EKS Pod Identity the signing credential expires sooner than `expiresIn`
+  # often allows, and the token dies with it — pace this against the credential.
+  refreshInterval: 5m
+  target:
+    name: dsql-credentials
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: DSQLAuthToken
+          name: dsql-gen
